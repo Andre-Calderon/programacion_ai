@@ -1,0 +1,81 @@
+{
+  "nombre": "Andre Calderon Martinez",
+  "matricula": "26216645",
+  "respuestas": [
+    {
+      "unidad": "Unidad 1 · EDA",
+      "pregunta": "Una variable de precio tiene varios valores idénticos en un máximo artificial (censura, no un valor real). Explica por qué el boxplot y la regla del IQR, por sí solos, no distinguen esto de un valor atípico genuino.",
+      "respuesta": "Porque el boxplot y la regla del IQR solo aputan hacia donde cae el valor respecto al resto y con una variable de precio con un maximo artificial el boxplot no mostraria el origen del dato y la regla del iqr en si solo es geomteria, para distinguirlos habria que poder ver la distribucion completa"
+    },
+    {
+      "unidad": "Unidad 2 · Preprocesamiento",
+      "pregunta": "Explica, con un ejemplo, qué fuga de datos (data leakage) ocurre si ajustas un imputador o un escalador usando todo el conjunto de datos antes de dividirlo en entrenamiento y prueba.",
+      "respuesta": "Habria una fuga de datos porque el escalador o el imputador aprenden con las estadisticas entonces si lo calculo antes de dividirlo, esas estadisticas ya incluiran informacion de la filas de prueba, la cual no deberia estar ahi"
+    },
+    {
+      "unidad": "Unidad 3 · Selección de variables",
+      "pregunta": "Explica cómo funciona, paso a paso, la Eliminación Recursiva de Variables (RFE), y menciona una desventaja práctica frente a un método de filtro simple (como la correlación).",
+      "respuesta": "1. Entreno un modelo\n2. Calculo la importancia de cada variables\n3. Elimino las menos importantes\n4. Vuelvo a entrenar el modelo con las variables que quedaron\n5. Repito los pasos 2 a 4 hasta quedarme con el numero de variables que necesito\n\nLa desventaja seria el costo del RFE porque hay que reentrenarse multiples veces, mientras que con un filtro simple solo se calcula el numero por variable y no entre ninguno modelo"
+    },
+    {
+      "unidad": "Unidad 4 · Regresión lineal/polinomial",
+      "pregunta": "Un modelo polinomial de grado alto se ajusta casi perfectamente a los datos de entrenamiento, pero su error es mucho mayor en datos nuevos. Nombra este fenómeno y explica, en términos de sesgo y varianza, por qué ocurre.",
+      "respuesta": "Es el fenomeno de overfitting, en terminos de sesgo, existe un sesgo bajo, porque al ser un polinomio de alto grado suele ser muy flexible y por ese motivo puede seguir casi cada punto del entrenamiento; por el lado de la varianza, suele ser alta porque como es tan flexible, se ajusta con el ruido de los datos y al cambiar de datos suele cambiar su curva demasiado porque aprende el ruido pero no la relacion real"
+    },
+    {
+      "unidad": "Unidad 5 · Regularización",
+      "pregunta": "Explica por qué Lasso (L1) puede llevar coeficientes exactamente a cero mientras que Ridge (L2) no, y qué efecto práctico tiene esto para la selección de variables.",
+      "respuesta": "L1 penaliza el valor absoluto por lo que al seguir empujando con la misma fuerza aunque el coeficiente sea pequeño puede llevarlo a 0\nL2 penaliza el cuadro de los coeficientes y cuando un coeficiente ya es pequeño, suele tener muy poca penalizacion por lo que se encoge hacia cero pero casi nunca llega a 0\nEl efecto practico Lasso hace seleccion de variable automaicas y Ridge Conserva todas las variables con coeficientes mas pequeños"
+    },
+    {
+      "unidad": "Unidad 6 · SVR",
+      "pregunta": "En una Support Vector Regression con kernel RBF, explica qué controla el hiperparámetro gamma y qué le pasa al modelo si gamma es demasiado grande.",
+      "respuesta": "Gamma conrola que tan lejos llega la influencia de cada punto de entrenamiento, si gamma es demasiado grande haria que ocurriera el fenomneno de overfitting ya que cada punto crearia su propia isla de incluencia y la curva se apegaria solamente a los datos de entrenamiento"
+    },
+    {
+      "unidad": "Unidad 7 · Árboles y validación",
+      "pregunta": "Explica por qué un árbol de decisión sin restricciones (max_depth=None) casi siempre sobreajusta, y nombra una forma concreta de controlarlo.",
+      "respuesta": "Porque el arbol sigue dividiendo los datos hasta que la hoja queda casi pura, y al memorizarse el entrenamiento, el error suele ser casi 0; para controlarlo podemos limitar su crecimiento obligando que cada hoja tenga un minimo de filas "
+    },
+    {
+      "unidad": "Unidad 8 · Regresión logística y kNN",
+      "pregunta": "Explica qué es la maldición de la dimensionalidad y por qué afecta particularmente a un clasificador como k vecinos más cercanos (kNN).",
+      "respuesta": "Al aumentar el numero de variables, el espacio crece muy rapido y los datos quedan dispersos y para cubrir los espacios haria falta una cantidad de datos que crezcan de forma exponencial, esto afecta kNN porque kNN clasifica que tan cerca estan lo vecinos y al haber tantos puntos la distancia suele ser casi igual en cada uno de los vecinos y eso puede hacer que las predicciones empeoren, ademas se genera mucho ruido por lo que se pierden variables importantes, y tambien mencionar que se vuelve mas costoso calcular distancias"
+    },
+    {
+      "unidad": "Unidad 9 · Naive Bayes y árboles de clasificación",
+      "pregunta": "Explica el supuesto de independencia condicional («naive») detrás de Naive Bayes, y por qué el modelo suele funcionar razonablemente bien en la práctica aunque ese supuesto casi nunca se cumpla exactamente.",
+      "respuesta": "Porque Naive Bayes supone que una vez que conoce la clase, todas las variables son independientes entre si, y funciona porque al ser tan simple, no necesia muchos datos y la varianza que tendra suele ser poca por lo que casi no se sobreajusta"
+    },
+    {
+      "unidad": "Unidad 10 · SVM de clasificación",
+      "pregunta": "Explica qué es el truco del kernel en una SVM y por qué permite separar clases que no son linealmente separables en el espacio original, sin construir explícitamente las variables transformadas.",
+      "respuesta": "Cuando los datos no se pueden separar, podemos llevarlos a un espacio con mas dimensiones donde si podrian separarse, eso es lo que hace el truco de kernel, sin necesidad de calcular esas nuevas variables ya que si no mal recuerdo usa una funcion de similitud entre dos puntos con un espacio grande"
+    },
+    {
+      "unidad": "Unidad 11 · Redes neuronales (MLP)",
+      "pregunta": "Explica por qué un perceptrón simple no puede resolver el problema XOR, y qué lo hace posible en una red neuronal multicapa (MLP).",
+      "respuesta": "Un perceptron simple separa las clases con una sola linea recta y en XOR, los puntos son (0,0) y (1,1) son un clase y los puntos (0,1) y (1,0) son otra, si los graficamos es una diagonal y XOR no es linealmente separable. Lo que lo hace posible en MLP son las capas ocultas y funciones de activacion no lineales"
+    },
+    {
+      "unidad": "Unidad 12 · Evaluación e hiperparámetros",
+      "pregunta": "En un problema de clasificación con clases muy desbalanceadas, explica por qué la exactitud (accuracy) puede ser una métrica engañosa, y qué mide en su lugar el coeficiente kappa de Cohen o el MCC.",
+      "respuesta": "Esto lo vimos con el tercer examen, donde no porque tuviera 97% de tasa de acierto queria decir que era perfecto, ya que solo predecia la clase mayoritaria, y ya con el MCC y kappa de Cohen mediamos el acierto corrigiendo en parte el azar y el tamaño de las clases. MCC mide la correlacion entre lo predicho y lo real kappa de cohen mide cuanto acertara el modelo por encima de lo diria el azar"
+    },
+    {
+      "unidad": "Unidad 13 · Bagging y Random Forest",
+      "pregunta": "Explica por qué el bagging reduce la varianza de un modelo, y qué condición debe cumplirse entre los árboles individuales para que ese beneficio ocurra.",
+      "respuesta": "Cada arbol se entrena con bootstrap por lo que cada uno de ellos comete errores distintos y al promedia o votar sus predicciones los errores entre ellos se compensan y hace que el promedio sea mas estable y por eso el sesgo casi no cambia, para que esto pueda ocurrir los arboles deben estar poco correlacionados entre si para que no den los mismos errores"
+    },
+    {
+      "unidad": "Unidad 14 · Boosting",
+      "pregunta": "Explica la diferencia fundamental entre cómo construye sus modelos el bagging (en paralelo, de forma independiente) y el boosting (de forma secuencial), y por qué el boosting reduce principalmente el sesgo.",
+      "respuesta": "El bagging entrena muchos modelos de forma independiente y en paralelo, cada uno utiliza una muestra distinta de datos y al final se promedian o votan por sus predicciones\nEl boosting entrena los modelos uno tras otro y cada uno de ellos valida los errores del modelo anterior y al final suman predcciones; el boosting reduce el sesgo porque usa modelo debiles y como cada modelo va corrigiendo el anterior va a aprendiendo patrones mas complejos paso a paso"
+    },
+    {
+      "unidad": "Retroalimentación del curso",
+      "pregunta": "Para cerrar, nos interesa tu opinión honesta sobre el curso completo: ¿qué te pareció bien (temas, actividades, ritmo, materiales)?, ¿qué te pareció mal o se podría mejorar?, y ¿qué sugerencias concretas harías para las próximas generaciones? Esta pregunta no se califica como conocimiento técnico; responde con la mayor honestidad y detalle posible.",
+      "respuesta": "Los temas y materiales estan bastante bien (es nuestro deber revisarlo por nuestra cuenta mas a fondo), el ritmo si siento es un poco apresurado, considero que para proximas generaciones se puede extender un año mas, ya que al ser temas tan complejos se deben explicar con un poco mas de calma ya que muchos personas suele no tener las bases de computacion porque son de area y creo que eso los ayudaria mucho."
+    }
+  ]
+}
